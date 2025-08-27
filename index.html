@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Wedding Hau Ho - Hoang Phuong</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfutmLkiAbvP26o_dh2iyPizsnawALf2SziHMtKRnmAEFhJmA/viewform" target="_blank" class="btn"></a></p>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap" rel="stylesheet"/>
+</head>
+<script>
+  window.addEventListener('load', () => {
+    // Chờ 2 giây rồi mở rèm
+    setTimeout(() => {
+      document.querySelector('.curtain').classList.add('open');
+    }, 500);
+  });
+</script>
+
+<body>
+  <!-- Hiệu ứng rèm-->
+<div class="curtain">
+  <div class="curtain-left"></div>
+  <div class="curtain-right"></div>
+</div>
+
+    <!-- Script: Âm thanh -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const audio = document.querySelector('audio');
+    function enableAudio() {
+      audio.play().catch(e => console.log("Trình duyệt chặn autoplay:", e));
+      document.removeEventListener('click', enableAudio);
+      document.removeEventListener('touchstart', enableAudio);
+    }
+
+    document.addEventListener('click', enableAudio);
+    document.addEventListener('touchstart', enableAudio);
+  });
+</script>
+  <!-- Nhạc nền -->
+  <audio autoplay loop>
+    <source src="music/A Thousand Years.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Menu -->
+  <nav class="menu-bar">
+    <ul>
+      <li><a href="#confirm" data-target="confirm">Xác nhận tham dự</a></li>
+      <li><a href="#event" data-target="event">Sự kiện</a></li>
+      <li><a href="#map" data-target="map">Bản đồ</a></li>
+      <li><a href="#gift" data-target="gift">Mừng cưới</a></li>
+    </ul>
+  </nav>
+
+  <div class="invitation">
+    <img src="img/slide1.jpg" class="banner" />
+    <img src="img/slide2.jpg" class="banner" />
+    <img src="img/slide3.jpg" class="banner" />
+    <img src="img/slide4.jpg" class="banner" />
+  </div>
+    <!-- Section: Xác nhận tham dự -->
+    <section id="confirm">
+      <h2>Xác nhận tham dự</h2>
+      <p>Mời bạn xác nhận sự hiện diện bằng cách điền form bên dưới:</p>
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfutmLkiAbvP26o_dh2iyPizsnawALf2SziHMtKRnmAEFhJmA/viewform?embedded=true"
+        width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+        Đang tải…
+      </iframe>
+    </section>
+    <!-- Section: Event -->
+    <section id="event">
+      <img src="img/slide5.jpg" class="banner" />
+      </section>
+    <!-- Section: Mừng cưới -->
+    <section id="gift">
+      <h2>Mừng cưới</h2>
+      <p>Thông tin ngân hàng để bạn có thể gửi mừng cưới từ xa:</p>
+      <p><strong>Ngân hàng:</strong> Vietinbank<br />
+        <strong>Tên TK:</strong> HO XUAN HAU<br />
+        <strong>Số tài khoản:</strong> 108868910203
+      </p>
+      <img src="img/qr.jpg" alt="QR chuyển khoản" class="qrcode" />
+    </section>
+
+
+  <!-- Section: Bản đồ -->
+  <section id="map">
+    <p>Thôn 4, Xã Sùng Nhơn, Huyện Đức Linh, Tỉnh Bình Thuận</p>
+    <a href="https://maps.app.goo.gl/s9gbSpVes7MhyJWq6" target="_blank" class="map-btn">
+      Xem chỉ đường trên Google Maps
+    </a>
+    <div class="map-frame">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3026.5002904822877!2d107.57805957369962!3d11.257667488921829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31746b0019b933db%3A0xdc49f6463ab96f4e!2zTmjDoCBNYXkgw5p0IELDrG5o!5e1!3m2!1svi!2s!4v1753181526160!5m2!1svi!2s" 
+        width="100%" height="700px" style="border:0; border-radius:15px;" 
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Script: Menu điều hướng -->
+  <script>
+    const menuItems = document.querySelectorAll('.menu-bar a');
+    const sections = document.querySelectorAll('section');
+
+function showSection(id) {
+  sections.forEach(section => {
+    if (section.id === id) {
+      section.classList.add('active');
+    } else {
+      section.classList.remove('active');
+    }
+  });
+}
+
+menuItems.forEach(item => {
+  item.addEventListener('click', function (e) {
+    e.preventDefault();
+    menuItems.forEach(i => i.classList.remove('active'));
+    this.classList.add('active');
+    const target = this.getAttribute('data-target');
+    showSection(target);
+  });
+});
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const menuItems = document.querySelectorAll('.menu-bar a');
+    const sections = document.querySelectorAll('section');
+    const audio = document.querySelector('audio');
+
+    // Ẩn tất cả section khi vừa load
+
+
+    menuItems.forEach(item => {
+      item.addEventListener('click', function (e) {
+        e.preventDefault();
+        menuItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        const target = this.getAttribute('data-target');
+        showSection(target);
+      });
+    });
+  });
+</script>
+<script>
+  function createFlower() {
+    const flower = document.createElement('div');
+    flower.className = 'flower';
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.animationDuration = (4 + Math.random() * 6) + 's';
+    flower.style.opacity = Math.random() * 0.6 + 0.4;
+    flower.style.transform = `scale(${Math.random() * 0.7 + 0.3})`;
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 10000);
+  }
+  setInterval(createFlower, 600);
+</script>
+</body>
+</html>
